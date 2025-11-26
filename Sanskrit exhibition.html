@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanskrit Music Shala</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .box {
+      width: 250px;
+      padding: 25px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+    .box:hover {
+      transform: scale(1.05);
+      background: #e6e6e6;
+    }
+    .hidden {
+      display: none;
+    }
+    .videolist a {
+      display: block;
+      margin: 10px 0;
+      font-size: 18px;
+      text-decoration: none;
+      color: #0066cc;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #1976d2;
+      color: white;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sanskrit Music Shala</h1>
+
+  <!-- Main Menu -->
+  <div id="menu" class="container">
+    <div class="box" onclick="openPage('music')">Music</div>
+    <div class="box" onclick="openPage('bhajan')">Sanskrit Bhajan</div>
+    <div class="box" onclick="openPage('shlok')">Sanskrit Shlok</div>
+  </div>
+
+  <!-- Music Page -->
+  <div id="music" class="hidden">
+    <h2>Music</h2>
+    <div class="videolist">
+      <a href="https://www.youtube.com/watch?v=DrW1H3rEJPY&t=1s" target="_blank" rel="noreferrer">Calming Sanskrit Instrumental</a>
+    </div>
+    <button onclick="goBack()">Go Back</button>
+  </div>
+
+  <!-- Bhajan Page -->
+  <div id="bhajan" class="hidden">
+    <h2>Sanskrit Bhajan</h2>
+    <div class="videolist">
+      <a href="https://www.youtube.com/watch?v=XopBD57-r7E&t=2s" target="_blank" rel="noreferrer">Shivoham Divine Chants of Shiva SANSKRIT</a>
+    </div>
+    <button onclick="goBack()">Go Back</button>
+  </div>
+
+  <!-- Shlok Page -->
+  <div id="shlok" class="hidden">
+    <h2>Sanskrit Shlok</h2>
+    <div class="videolist">
+      <a href="https://www.youtube.com/watch?v=KYUFJrW--d4" target="_blank" rel="noreferrer">३३ संस्कृत श्लोक</a>
+      
+    </div>
+    <button onclick="goBack()">Go Back</button>
+  </div>
+
+  <script>
+    function openPage(pageId) {
+      // hide menu, show the selected page
+      document.getElementById('menu').style.display = 'none';
+      document.getElementById('music').style.display = 'none';
+      document.getElementById('bhajan').style.display = 'none';
+      document.getElementById('shlok').style.display = 'none';
+
+      document.getElementById(pageId).style.display = 'block';
+    }
+
+    function goBack() {
+      // show main menu and hide pages
+      document.getElementById('menu').style.display = 'flex';
+      document.getElementById('music').style.display = 'none';
+      document.getElementById('bhajan').style.display = 'none';
+      document.getElementById('shlok').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
